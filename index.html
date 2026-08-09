@@ -295,6 +295,107 @@ main{ margin-left:var(--side); padding:calc(var(--top) + 30px) 34px 96px; }
 .pg{ font-family:var(--mono); font-size:11px; color:var(--dim-2); }
 .empty{ background:var(--white); border:1px solid var(--line); border-radius:18px; padding:46px; text-align:center; font-family:var(--mono); font-size:13px; color:var(--dim-2); }
 
+/* ---------- 單篇全文頁 ---------- */
+.pnav{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;
+  font-family:var(--mono); font-size:11px; color:var(--dim-2); letter-spacing:.06em;
+}
+.pnav a{ color:var(--dim); }
+.pnav .sep{ color:var(--dim-2); opacity:.5; }
+.pnav .spacer{ flex:1 1 auto; }
+.pnav .step{
+  padding:6px 13px; border:1px solid var(--line); border-radius:99px;
+  background:var(--white); color:var(--dim); white-space:nowrap;
+}
+.pnav .step:hover{ border-color:var(--hue); color:var(--hue); text-decoration:none; }
+.pnav .step.off{ opacity:.32; pointer-events:none; }
+
+.phead{ padding:44px 46px; }
+@media (max-width:640px){ .phead{ padding:30px 22px; } }
+.phead .pnum{
+  position:absolute; right:30px; bottom:2px; pointer-events:none;
+  font-family:var(--disp); font-weight:700; font-size:clamp(78px,12vw,148px);
+  line-height:.7; color:rgba(255,255,255,.055);
+}
+.phead .chips{ display:flex; gap:7px; flex-wrap:wrap; margin-bottom:20px; }
+.phead .chips span{
+  font-family:var(--mono); font-size:10.5px; padding:4px 11px; border-radius:99px;
+  background:rgba(255,255,255,.1); color:#C6D2E0;
+}
+.phead .chips span.id{ background:var(--gold); color:var(--ink); font-weight:600; letter-spacing:.06em; }
+.phead .chips span.warn{ background:#FDECEA; color:#B3341F; }
+.phead h1{ font-size:clamp(23px,3.1vw,38px); line-height:1.28; }
+.phead .pmeta{ margin-top:16px; font-family:var(--mono); font-size:12px; line-height:1.9; color:#AFBCCC; }
+.phead .pmeta a{ color:var(--gold); }
+.phead .pmeta .vn{ color:#7E90A8; }
+.pq{
+  margin-top:26px; padding:18px 20px; border-radius:14px;
+  background:rgba(240,180,41,.09); border-left:3px solid var(--gold);
+}
+.pq .l{
+  display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--gold); margin-bottom:6px;
+}
+.pq p{ margin:0; color:#EDF1F6; font-size:16px; line-height:1.72; }
+
+/* 研究地圖：上游基礎 → 本篇位置 → 下游用途 */
+.rmap{ display:grid; grid-template-columns:1fr .78fr 1fr; gap:10px; align-items:stretch; margin-top:18px; }
+@media (max-width:900px){ .rmap{ grid-template-columns:1fr; } }
+.rmap .col{ background:var(--paper-2); border:1px solid var(--line-2); border-radius:14px; padding:16px; }
+/* 沒有關係可畫的那一欄不要被另一欄撐成一片空白 */
+.rmap .col.none{ align-self:start; }
+.rmap .col.here{
+  background:var(--ink); border-color:var(--ink); color:#EDF1F6;
+  display:flex; flex-direction:column; justify-content:center; text-align:center;
+}
+.rmap .cl{
+  display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--dim-2); margin-bottom:12px;
+}
+.rmap .col.here .cl{ color:#7E90A8; }
+.rmap .col.here b{ font-family:var(--disp); font-size:19px; line-height:1.35; }
+.rmap .col.here em{
+  display:block; margin-top:7px; font-style:normal;
+  font-family:var(--mono); font-size:10.5px; color:#AFBCCC; letter-spacing:.04em;
+}
+.redge{
+  display:block; width:100%; text-align:left; margin-bottom:8px; cursor:pointer;
+  background:var(--white); border:1px solid var(--line); border-radius:10px; padding:11px 13px;
+  font-family:var(--body); color:var(--txt); transition:.15s ease;
+}
+.redge:last-child{ margin-bottom:0; }
+.redge:hover{ border-color:var(--hue); transform:translateY(-1px); }
+.redge b{
+  display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em;
+  color:var(--hue); margin-bottom:4px;
+}
+.redge span{ display:block; font-size:12.5px; line-height:1.62; color:var(--dim); }
+.rnone{ font-family:var(--mono); font-size:11px; color:var(--dim-2); line-height:1.75; }
+
+/* 詳細摘要：依原文段落自動編號 */
+.psrc{
+  font-family:var(--mono); font-size:11.5px; line-height:1.8; color:var(--dim-2);
+  padding:12px 15px; background:var(--paper-2); border-radius:10px;
+  border-left:2px solid var(--line); margin-top:16px;
+}
+.psec{ display:grid; grid-template-columns:52px 1fr; gap:18px; padding:22px 0; border-top:1px solid var(--line-2); }
+@media (max-width:640px){ .psec{ grid-template-columns:34px 1fr; gap:12px; } }
+.psec .n{ font-family:var(--disp); font-size:25px; font-weight:700; line-height:1; color:var(--hue); padding-top:3px; }
+.psec h3{ font-size:16.5px; margin-bottom:8px; display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; }
+.psec h3 i{
+  font-style:normal; font-family:var(--mono); font-size:10px; font-weight:400; letter-spacing:.04em;
+  padding:3px 8px; border-radius:99px; background:var(--hue-lite); color:var(--hue);
+}
+.psec p{ margin:0; font-size:14.5px; line-height:1.95; color:var(--dim); }
+.pbody{ font-size:15px; line-height:1.95; color:var(--dim); }
+.pbody.todo{ font-style:italic; color:var(--dim-2); }
+.pnote{ font-family:var(--mono); font-size:12px; line-height:1.92; color:var(--dim-2); }
+.pfoot{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.open{
+  margin-left:auto; font-family:var(--mono); font-size:11.5px;
+  letter-spacing:.04em; color:var(--hue); white-space:nowrap;
+}
+
 footer{ margin-top:34px; font-family:var(--mono); font-size:11px; color:var(--dim-2); line-height:1.9; }
 
 @media (prefers-reduced-motion:no-preference){
@@ -1059,6 +1160,100 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const CHK={verified:{t:"書目已核",w:0},unverified:{t:"書目待核",w:1},conflict:{t:"來源不一致",w:1}};
 const AC={A:{ac:"var(--teal)",acl:"var(--teal-lite)"},B:{ac:"var(--rust)",acl:"var(--rust-lite)"},C:{ac:"var(--iris)",acl:"var(--iris-lite)"}};
 
+/* ---------- 分組標籤 ----------
+   與 CLAUDE.md「id 決定顯示順序」那張表一致，只用來在單篇頁的研究地圖裡
+   標出「本篇位置」。新增文獻若開了新的一組，記得在這裡補一行。 */
+const GROUPS=[
+  ["A-01","A-11","A1 可壓縮剪切層"],
+  ["A-12","A-17","A2 凹槽流場：回饋振盪"],
+  ["A-18","A-23","A3 凹槽作為超燃衝壓穩焰器"],
+  ["B-01","B-03","B1 奠基"],
+  ["B-04","B-05","B2 表格化與數值解"],
+  ["B-06","B-10","B3 近似解與解析結構"],
+  ["B-11","B-19","B4 內收縮解與進氣道應用"],
+  ["B-T1","B-T3","B5 教科書"],
+  ["C-01","C-03","C1 紋影與定量密度場"],
+  ["C-04","C-06","C2 錐形震波的結構與干涉"]
+];
+const groupOf=id=>(GROUPS.find(g=>id>=g[0]&&id<=g[1])||["","",""])[2];
+
+/* ---------- 研究地圖的邊 ----------
+   格式：[上游 id, 下游 id, 依據]。方向定義為「下游引用、修正或驗證上游」。
+
+   **每一條都出自本站既有 note／summary 已經寫明的關係，沒有一條是新加的說法。**
+   收錄準則：只收文獻之間實際存在的關聯（引用、修正、驗證、對照、同源），
+   不收「處理方式比照 X」「追問改由 X 承接」這類編輯註記——那是本站的作業紀錄，
+   不是文獻關係。也不收「與 X 的引用寫法形成對照」這種書目體例比較，
+   因為那不代表兩篇之間有學術關聯（而且常常年代上根本不可能互引）。
+
+   日後修改 note 時，若動到這裡引用的句子，記得一併回來檢查。 */
+const EDGES=[
+  /* --- 軌道 A：凹槽回饋振盪的公式演進 --- */
+  ["A-12","A-13","回饋振盪公式的演進：Rossiter 取凹槽聲速為自由流靜聲速，A-13 改為停滯聲速。"],
+  ["A-12","A-14","Heller 等人加入含比熱比與馬赫數的修正項改寫了 Rossiter 公式。"],
+  ["A-13","A-14","同屬回饋振盪的公式演進線索，A-14 為 Heller & Bliss 的修正版。"],
+  ["A-12","A-16","A-16 第 192 頁標出 Rossiter 原式只建立在馬赫 0.4 至 1.4，超出範圍準確度下降。"],
+  ["A-16","A-17","A-17 第 271 頁採用 Heller & Bliss (1975) 修正版而非原式作為比對基準，與 A-16 的說明一致。"],
+  /* --- 軌道 A：可壓縮剪切層 --- */
+  ["A-09","A-11","A-09 建立成長率與壓力–應變的關聯並歸因於壓力擾動被壓抑；A-11 以更高雷諾數的 DNS 複製該結論，另補上聲學延遲導致去相關的機制解釋。"],
+  ["A-05","A-10","相關係數的取法不同：A-10 引的峰值約 0.6，A-05 表 1 列的 0.48 至 0.54 是橫向座標正負 0.5 之間的平均值，不可直接視為分歧。"],
+  /* --- 軌道 A：凹槽穩焰 --- */
+  ["A-19","A-18","A-18 第 875 頁轉述 A-19 說後壁角小於 90 度會增加阻力，與 A-19 摘要及結論相反；本站依 A-19 原文判定該轉述有誤。"],
+  ["A-19","A-20","同一個 AFRL 研究計畫的兩面：A-19 做非反應流的幾何參數掃描，A-20 做有燃燒的直連式驗證，其參考文獻第 38 條即引 A-19。"],
+  ["A-20","A-22","A-22 以 A-20 第 1309 頁量到的 24 至 30 度火焰擴展角作為凹槽穩焰模態的對照。"],
+  ["A-22","A-23","A-23 第 2726 頁把 A-22 列為凹槽燃燒振盪五類機制中第二類（模態間低頻振盪）的代表。"],
+  ["A-18","A-23","A-23 參考文獻第 5 條引 A-18，頁碼寫成 869–878；本站依出版社 PDF 核為 869–877。"],
+  /* --- 軌道 B：奠基 --- */
+  ["B-01","B-02","Part I 與 Part II：「計算只涉及無限長錐、但可期待與有限長錐或彈丸鼻部比擬」一句出自 Part II 第 298 頁開頭，不在 Part I。"],
+  ["B-01","B-03","B-03 第 461 至 462 頁以更精細的方法重解控制方程，判定 B-01 的三個臨界 U/a 略為偏低；引用臨界值應以 B-03 為準。"],
+  ["B-02","B-03","B-03 第 461 至 462 頁同樣修正了 B-02 所載的三個臨界速度（1.035a、1.18a、1.46a）。"],
+  /* --- 軌道 B：表格與近似解 --- */
+  ["B-04","B-05","Sims 的數據源自 Kopal，用兩者互相驗證等於自我驗證（見首頁閱讀規則）。"],
+  ["B-04","B-06","B-06 比對所用的基準精確值即 Kopal 表格。"],
+  ["B-04","B-07","B-07 用來對照的表格即 Kopal；其第 409 頁並證明正規化後解幾乎與比熱比無關，回答了 B-04 追問的後半。"],
+  ["B-05","B-07","B-07 用來對照的表格同時包含 Sims 的 SP-3004。"],
+  ["B-05","B-08","B-08 圖 1 至圖 3 標為 EXACT VALUES (REF. 4) 的精確值即 SP-3004，其參考文獻第 4 條明列。"],
+  ["B-03","B-08","B-08 由震波脫體條件推得的最大錐半角 57.6 度，與 B-03 第 470 頁以完全不同路徑判定的 57.6 度一致，兩者互為獨立佐證。"],
+  ["B-09","B-10","B-10 自陳其近似與 B-09 相似，但另把弱震波與強震波兩支都涵蓋進去。"],
+  ["B-01","B-10","B-10 是 B3 近似解這一組的匯流點，參考文獻同時引用 B-01。"],
+  ["B-03","B-10","B-10 的參考文獻引用 B-03。"],
+  ["B-05","B-10","B-10 的參考文獻第 5 條列 SP-3004，圖 2 直接以 Sims 數表的值作為對照點之一。"],
+  ["B-06","B-10","B-10 的參考文獻引用 B-06。"],
+  ["B-07","B-10","B-10 的參考文獻引用 B-07。"],
+  ["B-08","B-10","B-10 的參考文獻引用 B-08。"],
+  /* --- 軌道 B：內收縮與進氣道 --- */
+  ["B-11","B-12","同為 Mölder 所作、相隔一年：B-12 第 1254 頁的平滑奇點正對應 B-11 第 1303 頁前緣馬赫波處的零階奇點。"],
+  ["B-13","B-15","B-15 參考文獻第 16 條引 B-13，並在第 284 頁指出 Rylov 做的是類似分析但未引入局部錐性的必要條件。"],
+  ["B-11","B-15","B-15 第 297 頁的啟動問題保留與 B-11 第 1304 頁的結論相互呼應。"],
+  ["B-11","B-16","B-16 是 B4 內收縮組的收束點，參考文獻第 1 條引 B-11。"],
+  ["B-01","B-16","B-16 參考文獻第 11 條引 B-01，且是本站見到第一份把 Part I 頁碼寫對（278–297）的引用。"],
+  ["B-12","B-16","B-16 參考文獻第 12 條引 B-12。"],
+  ["B-13","B-16","B-16 參考文獻第 13 條引 B-13，並在第 1180 頁把其結論具體化為以作者命名的設計參數 Rylov point。"],
+  ["B-05","B-14","B-14 以 SP-3004 的零攻角圓錐流表格驗證其完全氣體極限。"],
+  ["B-12","B-18","B-18 參考文獻第 5 條記 Mölder (1967) 為 AIAA J. 5(7), 1252–1255，與本站 B-12 依原檔所做的裁定一致。"],
+  ["B-13","B-18","B-18 參考文獻第 32 條記 Rylov (1990) 為 54(2), 201–203，與本站 B-13 的裁定一致。"],
+  ["B-11","B-18","B-18 參考文獻第 1 條記 Mölder & Szpiro (1966) 為 3(8), 1303–1304，與本站 B-11 一致。"],
+  ["B-16","B-18","B-18 參考文獻第 18 條記 Otto 等 (2016) 為 32(5), 1178–1189，與本站 B-16 一致。"],
+  ["B-02","B-18","B-18 參考文獻第 4 條記 Taylor & Maccoll Part II 為 139(838), 298–311，與本站 B-02 完全一致。"],
+  ["B-14","B-19","B-19 第 A48-37 頁的參考文獻列表引 B-14，卻逐字記為 PhD thesis——這正是本站 B-14 原本書目錯誤的來源。"],
+  ["B-15","B-19","B-19 參考文獻把 Kraiko & Tillyaeva (2014) 記為 J. Appl. Mech. Tech. Phys. 55(2), 282–298，與本站 B-15 一致。"],
+  ["B-13","B-19","B-19 第 A48-2 頁引 Rylov (1990) 作為 ICFA 中不存在正規錐形震波反射的理論支持之一。"],
+  /* --- 跨軌道：B 與 C --- */
+  ["B-01","C-01","C-01 參考文獻第 12 條把 Taylor & Maccoll 記為 278–311，是把 Part I 與 Part II 合併的頁碼寫法。"],
+  ["B-02","C-01","同上：C-01 所引的 278–311 涵蓋了 Part II 的 298–311。"],
+  ["B-01","C-02","C-02 參考文獻第 21 條記 139, 278–97，是本站見到第二份把 Part I 頁碼寫對的引用。"],
+  ["B-03","C-02","C-02 參考文獻第 22 條記 Maccoll (1937) 為 159, 459–472，與本站 B-03 依原檔的裁定完全一致，是該筆裁定的獨立佐證。"],
+  ["B-05","C-03","C-03 第 465、466 頁明寫理論震波角取自 NASA SP-3004 的 Taylor–Maccoll 理論。這是 SP-3004 作為基準資料集的第四個實例，也是第一個來自軌道 C 的——構成軌道 B 與 C 之間一條實際存在的連結。"],
+  ["B-13","C-04","C-04 第 150 頁引 Rylov (1990) 說明軸對稱流的對稱軸上不可能有正規反射，這正是本實驗的遲滯不發生在軸上的原因。"],
+  ["C-05","C-06","兩篇有共同作者 Timofeev，且 C-05 的緣起正是其作者與 C-06 作者 Mölder 的討論。"],
+  ["B-12","C-06","C-06 第 753 頁的四型錐形流分類與 B-12（Mölder 1967）同源。"],
+  ["B-11","C-06","C-06 的 Busemann 進氣道脈絡接續 B-11。"],
+  ["C-06","B-18","C-06 把 ICFA 與 ICFB 改稱為 M-flow 與 W-flow，這正是 B-18 通篇以 M-flow 稱呼 ICFA 的由來。"],
+  ["C-06","B-19","B-19 第 A48-2 頁指出 C-06 把 ICFA 與 ICFB 改稱為 M-flow 與 W-flow。"]
+];
+const upstreamOf=id=>EDGES.filter(e=>e[1]===id);
+const downstreamOf=id=>EDGES.filter(e=>e[0]===id);
+
 /* 依 id 排序，不是依年代。id 本身就是編輯者排好的閱讀路線：
    軌道 A 分成 A1 剪切層（A-01~A-11）、A2 凹槽振盪（A-12~A-17）、
    A3 超燃衝壓穩焰（A-18~A-23）三組，每組內部已經是年代遞增。
@@ -1072,7 +1267,7 @@ const papersOf=list=>list.filter(p=>!isBook(p));
 const booksOf=list=>list.filter(isBook);
 const seqOf=p=>ORDER[p.track].findIndex(x=>x.id===p.id)+1;
 
-const state={view:"home",methods:new Set(),topics:new Set(),q:""};
+const state={view:"home",paper:null,methods:new Set(),topics:new Set(),q:""};
 
 /* ---------- SVG 簽名圖 ---------- */
 const PLATE=`
@@ -1247,6 +1442,7 @@ function cardHTML(p){
     <div class="card-foot">
       <button class="done" data-id="${esc(p.id)}" aria-pressed="${done[p.id]?"true":"false"}">${done[p.id]?"✓ 已細讀":"標記為已細讀"}</button>
       <span class="pg">${p.pages?"頁碼："+esc(p.pages):"頁碼：待補"}</span>
+      <a class="open" href="#/p/${esc(p.id)}">展開全文頁 →</a>
     </div></article>`;
 }
 
@@ -1282,17 +1478,22 @@ function paintRail(t){
 function paintRoute(){
   const g=t=>{const T=TRACKS[t];return `
     <div class="r-group"><i style="background:${AC[t].ac}"></i>軌道 ${t} · ${esc(T.label)}</div>`+
-    ORDER[t].map((p,i)=>`<button class="r-item${state.view===t.toLowerCase()?"":""}" data-id="${esc(p.id)}" data-t="${t}" data-done="${done[p.id]?1:0}">
+    ORDER[t].map((p,i)=>`<button class="r-item${state.paper===p.id?" on":""}" data-id="${esc(p.id)}" data-t="${t}" data-done="${done[p.id]?1:0}">
       <span class="r-num">${done[p.id]?"✓":i+1}</span>
       <span class="r-txt"><span>${esc(p.method)} · ${p.year}</span><b>${esc(p.title)}</b></span>
     </button>`).join("");};
   const el=document.getElementById("rlist"); el.innerHTML=g("A")+g("B")+g("C");
+  /* 在單篇頁時，側欄改成直接切到另一篇的單篇頁；在軌道頁時維持原本的捲動定位。
+     兩種瀏覽方式各自保持一致，不會互相打斷。 */
   el.querySelectorAll(".r-item").forEach(b=>b.onclick=()=>{
     const t=b.dataset.t.toLowerCase();
-    if(state.view!==t){ location.hash="#/"+t; setTimeout(()=>document.getElementById("c-"+b.dataset.id)?.scrollIntoView({block:"start"}),90); }
+    if(state.paper) location.hash="#/p/"+b.dataset.id;
+    else if(state.view!==t){ location.hash="#/"+t; setTimeout(()=>document.getElementById("c-"+b.dataset.id)?.scrollIntoView({block:"start"}),90); }
     else document.getElementById("c-"+b.dataset.id)?.scrollIntoView({block:"start"});
     document.getElementById("route").classList.remove("open");});
   document.getElementById("rhome").setAttribute("aria-current",state.view==="home"?"page":"false");
+  /* 側欄有五十幾筆，切到單篇頁時把當前那一筆捲進視野，免得要自己找。 */
+  if(state.paper) el.querySelector(".r-item.on")?.scrollIntoView({block:"center"});
 }
 
 function paintXP(){
@@ -1302,12 +1503,161 @@ function paintXP(){
   document.getElementById("xpc").textContent=n+"/"+tot;
 }
 
+/* ---------- 單篇全文頁 ---------- */
+
+/* 把 summary 依原文的空行切段。第一段一定是出處（見 CLAUDE.md 規則 2），
+   所以單獨抽出來放在最上面，其餘依序編號。
+   段首若寫成「方法與設備（第 958 頁）：」這種格式，就把標題與頁碼各自抽出來當小標與徽章；
+   抽不出來就整段當本文，不做任何改寫——這裡只動排版，不動一個字。 */
+function splitSummary(s){
+  const parts=String(s||"").split(/\n{2,}/).map(x=>x.trim()).filter(Boolean);
+  const src=parts.shift()||"";
+  const secs=parts.map(t=>{
+    const m=t.match(/^([^：\n]{2,40})：/);
+    if(!m) return {h:"",pg:"",b:t};
+    let h=m[1], pg="";
+    const g=h.match(/[（(]([^）)]{1,40})[）)]\s*$/);
+    if(g){ pg=g[1]; h=h.slice(0,g.index).trim(); }
+    return {h,pg,b:t.slice(m[0].length).trim()};
+  });
+  return {src,secs};
+}
+
+function edgeHTML(id,rel){
+  const q=LIBRARY.find(x=>x.id===id);
+  if(!q) return "";
+  return `<button class="redge" data-goid="${esc(id)}">
+    <b>${esc(id)} · ${q.year}</b>
+    <span>${esc(q.title)}</span>
+    <span style="margin-top:6px;color:var(--dim-2);font-size:11.5px">${esc(rel)}</span>
+  </button>`;
+}
+
+function viewPaper(id){
+  const p=LIBRARY.find(x=>x.id===id);
+  if(!p) return `<div class="empty">找不到編號 ${esc(id)}。<a href="#/">回課程總覽</a></div>`;
+  const t=p.track, T=TRACKS[t], list=ORDER[t], i=list.findIndex(x=>x.id===p.id);
+  const prev=list[i-1], next=list[i+1];
+  const c=CHK[p.biblioCheck]||CHK.unverified;
+
+  const doi=p.doi?`<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">doi:${esc(p.doi)}</a>`:"";
+  const url=p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">全文 ↗</a>`:"";
+  const find=` · <a href="https://scholar.google.com/scholar?q=${encodeURIComponent(p.title)}" target="_blank" rel="noopener">找全文 ↗</a>`;
+
+  const up=upstreamOf(p.id), dn=downstreamOf(p.id);
+  const S=p.summary?splitSummary(p.summary):null;
+
+  return `
+  <nav class="pnav">
+    <a href="#/">課程總覽</a><span class="sep">/</span>
+    <a href="#/${t.toLowerCase()}">軌道 ${t} · ${esc(T.label)}</a><span class="sep">/</span>
+    <span>${esc(p.id)}</span>
+    <span class="spacer"></span>
+    ${prev?`<a class="step" href="#/p/${esc(prev.id)}">← ${esc(prev.id)}</a>`:`<span class="step off">← 已是第一篇</span>`}
+    ${next?`<a class="step" href="#/p/${esc(next.id)}">${esc(next.id)} →</a>`:`<span class="step off">已是最後一篇</span>`}
+  </nav>
+
+  <section class="slab phead fade">
+    <p class="eyebrow">Track ${t} · Reading ${String(seqOf(p)).padStart(2,"0")}</p>
+    <div class="chips">
+      <span class="id">${esc(p.id)}</span>
+      <span>${p.year}</span>
+      <span>${esc(p.method)}</span>
+      <span>${esc(p.topic)}</span>
+      <span class="${c.w?"warn":""}">${c.t}</span>
+    </div>
+    <h1>${esc(p.title)}</h1>
+    <div class="pmeta">${esc(p.authors)}<br><span class="vn">${esc(p.venue)}</span>${doi?" · "+doi:""}${url}${find}</div>
+    <div class="pq"><span class="l">追問</span><p>${esc(p.question)}</p></div>
+    <span class="pnum">${String(seqOf(p)).padStart(2,"0")}</span>
+  </section>
+
+  <section class="band">
+    <p class="eyebrow">Research map</p>
+    <h2>這篇文獻在研究地圖中的位置</h2>
+    <div class="rmap">
+      <div class="col${up.length?"":" none"}">
+        <span class="cl">上游基礎</span>
+        ${up.length?up.map(e=>edgeHTML(e[0],e[2])).join(""):`<p class="rnone">本站的 note 尚未記錄本篇引用了站內哪一筆。這代表沒查到，不代表沒有。</p>`}
+      </div>
+      <div class="col here">
+        <span class="cl">本篇位置</span>
+        <b>${esc(groupOf(p.id)||T.label)}</b>
+        <em>${esc(p.topic)} · ${esc(p.method)}</em>
+      </div>
+      <div class="col${dn.length?"":" none"}">
+        <span class="cl">下游用途</span>
+        ${dn.length?dn.map(e=>edgeHTML(e[1],e[2])).join(""):`<p class="rnone">本站的 note 尚未記錄站內哪一筆引用了本篇。這代表沒查到，不代表沒有。</p>`}
+      </div>
+    </div>
+    <p class="rnone" style="margin-top:16px">這張圖只畫本站 note 已寫明的關係，全部有出處可回查；不是完整的引用網路。</p>
+  </section>
+
+  <section class="band">
+    <p class="eyebrow">Contribution</p>
+    <h2>核心貢獻</h2>
+    ${p.contribution
+      ?`<p class="pbody" style="margin-top:14px">${esc(p.contribution)}</p>`
+      :`<p class="pbody todo" style="margin-top:14px">待補 —— 本站尚未取得原文，依規則不預先填寫。</p>`}
+  </section>
+
+  ${S?`<section class="band">
+    <p class="eyebrow">Detailed summary</p>
+    <h2>詳細摘要</h2>
+    <p class="psrc">${esc(S.src)}</p>
+    ${S.secs.map((s,n)=>`<article class="psec">
+      <span class="n">${String(n+1).padStart(2,"0")}</span>
+      <div>
+        ${s.h?`<h3>${esc(s.h)}${s.pg?`<i>${esc(s.pg)}</i>`:""}</h3>`:""}
+        <p>${esc(s.b)}</p>
+      </div>
+    </article>`).join("")}
+  </section>`:""}
+
+  ${p.note?`<section class="band">
+    <p class="eyebrow">Verification &amp; notes</p>
+    <h2>查證紀錄與編輯者註記</h2>
+    <p class="pnote" style="margin-top:14px">${esc(p.note)}</p>
+  </section>`:""}
+
+  <section class="band">
+    <div class="pfoot">
+      <button class="done" data-id="${esc(p.id)}" aria-pressed="${done[p.id]?"true":"false"}">${done[p.id]?"✓ 已細讀":"標記為已細讀"}</button>
+      <span class="pg">${p.pages?"關鍵主張頁碼："+esc(p.pages):"關鍵主張頁碼：待補"}</span>
+      <a class="open" href="#/${t.toLowerCase()}">回軌道 ${t} 列表 →</a>
+    </div>
+  </section>
+
+  <footer>本頁的追問句由編輯者撰寫，不代表原作者結論。摘要與核心貢獻只在讀過原文或使用者提供的原件後才填，未讀一律留白。</footer>`;
+}
+
 /* ---------- 路由 ---------- */
 function route(){
-  const h=location.hash.replace("#/","").toLowerCase();
+  const raw=decodeURIComponent(location.hash.replace(/^#\/?/,""));
+  const main=document.getElementById("main");
+
+  /* 單篇全文頁：#/p/A-01。id 大小寫要保留，所以這一段不能先 toLowerCase。 */
+  const pm=raw.match(/^p\/(.+)$/i);
+  if(pm){
+    const p=LIBRARY.find(x=>x.id.toUpperCase()===pm[1].toUpperCase());
+    state.paper=p?p.id:null;
+    state.view=p?p.track.toLowerCase():"home";
+    document.documentElement.setAttribute("data-view",state.view);
+    main.innerHTML=viewPaper(p?p.id:pm[1]);
+    main.querySelectorAll("[data-goid]").forEach(b=>b.onclick=()=>location.hash="#/p/"+b.dataset.goid);
+    main.querySelectorAll(".done").forEach(b=>b.onclick=()=>{
+      const id=b.dataset.id; done[id]?delete done[id]:(done[id]=1); save();
+      b.setAttribute("aria-pressed",done[id]?"true":"false");
+      b.textContent=done[id]?"✓ 已細讀":"標記為已細讀";
+      paintRoute(); paintXP();});
+    paintRoute(); paintXP(); window.scrollTo(0,0);
+    return;
+  }
+
+  state.paper=null;
+  const h=raw.toLowerCase();
   const v=(h==="a"||h==="b"||h==="c")?h:"home";
   state.view=v; document.documentElement.setAttribute("data-view",v);
-  const main=document.getElementById("main");
   if(v==="home"){ main.innerHTML=viewHome();
     main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>location.hash="#/"+b.dataset.go.toLowerCase());
   }else{
