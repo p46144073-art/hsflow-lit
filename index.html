@@ -346,15 +346,12 @@ main{ margin-left:var(--side); padding:calc(var(--top) + 30px) 34px 96px; }
 .phead .pmeta{ margin-top:16px; font-family:var(--mono); font-size:12px; line-height:1.9; color:#AFBCCC; }
 .phead .pmeta a{ color:var(--gold); }
 .phead .pmeta .vn{ color:#7E90A8; }
-.pq{
-  margin-top:26px; padding:18px 20px; border-radius:14px;
-  background:rgba(240,180,41,.09); border-left:3px solid var(--gold);
+/* 追問改放在頁面下方（淺底），讓人先讀完文獻本身再看問題 */
+.qbig{
+  margin-top:16px; padding:18px 20px; border-radius:14px;
+  background:var(--hue-lite); border-left:3px solid var(--hue);
+  font-size:16.5px; line-height:1.78;
 }
-.pq .l{
-  display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.2em;
-  text-transform:uppercase; color:var(--gold); margin-bottom:6px;
-}
-.pq p{ margin:0; color:#EDF1F6; font-size:16px; line-height:1.72; }
 
 /* 研究地圖：上游基礎 → 本篇位置 → 下游用途 */
 .rmap{ display:grid; grid-template-columns:1fr .78fr 1fr; gap:10px; align-items:stretch; margin-top:18px; }
@@ -1600,12 +1597,12 @@ function cardHTML(p){
     </div>
     <h3>${esc(p.title)}</h3>
     <div class="meta">${esc(p.authors)}<br><span class="vn">${esc(p.venue)}</span>${doi}${url}${find}</div>
-    <div class="q"><span class="l">追問</span>${esc(p.question)}</div>
     ${p.contribution
       ?`<div class="contrib"><span class="l">核心貢獻</span>${esc(p.contribution)}</div>`
       :`<div class="contrib todo"><span class="l">核心貢獻</span>待補 —— 尚未讀原文，不預先填寫。</div>`}
     ${p.summary?`<details class="sum"><summary>重點摘要</summary><div>${esc(p.summary)}</div></details>`:""}
     ${p.note?`<div class="nb">${esc(p.note)}</div>`:""}
+    <div class="q"><span class="l">追問</span>${esc(p.question)}</div>
     <div class="card-foot">
       <button class="done" data-id="${esc(p.id)}" aria-pressed="${done[p.id]?"true":"false"}">${done[p.id]?"✓ 已細讀":"標記為已細讀"}</button>
       <span class="pg">${p.pages?"頁碼："+esc(p.pages):"頁碼：待補"}</span>
@@ -1758,7 +1755,6 @@ function viewPaper(id){
     </div>
     <h1>${esc(p.title)}</h1>
     <div class="pmeta">${esc(p.authors)}<br><span class="vn">${esc(p.venue)}</span>${doi?" · "+doi:""}${url}${find}</div>
-    <div class="pq"><span class="l">追問</span><p>${esc(p.question)}</p></div>
     <span class="pnum">${String(seqOf(p)).padStart(2,"0")}</span>
   </section>
 
@@ -1809,6 +1805,12 @@ function viewPaper(id){
     <h2>查證紀錄與編輯者註記</h2>
     <p class="pnote" style="margin-top:14px">${esc(p.note)}</p>
   </section>`:""}
+
+  <section class="band">
+    <p class="eyebrow">Open question</p>
+    <h2>本站的追問</h2>
+    <p class="qbig">${esc(p.question)}</p>
+  </section>
 
   <section class="band">
     <div class="pfoot">
