@@ -294,6 +294,10 @@ main{ margin-left:var(--side); padding:calc(var(--top) + 30px) 34px 96px; }
 .contrib{ margin-top:14px; font-size:14.5px; color:var(--dim); }
 .contrib .l{ display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--dim-2); margin-bottom:3px; }
 .contrib.todo{ font-style:italic; color:var(--dim-2); }
+.contrib .g{
+  display:block; margin-bottom:7px; padding-left:11px; border-left:2px solid var(--hue);
+  font-size:15px; line-height:1.7; font-weight:650; color:var(--txt);
+}
 .sum{ margin-top:14px; border-top:1px dashed var(--line); padding-top:12px; }
 .sum>summary{
   cursor:pointer; list-style:none; display:inline-flex; align-items:center; gap:6px;
@@ -406,6 +410,10 @@ main{ margin-left:var(--side); padding:calc(var(--top) + 30px) 34px 96px; }
 .psec p{ margin:0; font-size:14.5px; line-height:1.95; color:var(--dim); }
 .pbody{ font-size:15px; line-height:1.95; color:var(--dim); }
 .pbody.todo{ font-style:italic; color:var(--dim-2); }
+.pgist{
+  margin-top:14px; padding:13px 16px; border-left:3px solid var(--hue); border-radius:0 8px 8px 0;
+  background:var(--paper); font-size:16.5px; line-height:1.78; font-weight:650; color:var(--txt);
+}
 .pnote{ font-family:var(--mono); font-size:12px; line-height:1.92; color:var(--dim-2); }
 .pfoot{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
 .open{
@@ -1650,7 +1658,7 @@ function cardHTML(p){
     <h3>${esc(p.title)}</h3>
     <div class="meta">${esc(p.authors)}<br><span class="vn">${esc(p.venue)}</span>${doi}${url}${find}</div>
     ${p.contribution
-      ?`<div class="contrib"><span class="l">核心貢獻</span>${esc(p.contribution)}</div>`
+      ?`<div class="contrib"><span class="l">核心貢獻</span>${p.gist?`<b class="g">${esc(p.gist)}</b>`:""}${esc(p.contribution)}</div>`
       :`<div class="contrib todo"><span class="l">核心貢獻</span>待補 —— 尚未讀原文，不預先填寫。</div>`}
     ${p.summary?`<details class="sum"><summary>重點摘要</summary><div>${esc(p.summary)}</div></details>`:""}
     ${p.note?`<div class="nb">${esc(p.note)}</div>`:""}
@@ -1835,6 +1843,7 @@ function viewPaper(id){
   <section class="band">
     <p class="eyebrow">Contribution</p>
     <h2>核心貢獻</h2>
+    ${p.gist?`<p class="pgist">${esc(p.gist)}</p>`:""}
     ${p.contribution
       ?`<p class="pbody" style="margin-top:14px">${esc(p.contribution)}</p>`
       :`<p class="pbody todo" style="margin-top:14px">待補 —— 本站尚未取得原文，依規則不預先填寫。</p>`}
