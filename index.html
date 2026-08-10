@@ -215,7 +215,7 @@ main{ margin-left:var(--side); padding:calc(var(--top) + 30px) 34px 96px; }
 /* ---------- 軌道頁：年代導軌 ---------- */
 .railbox{
   background:var(--white); border:1px solid var(--line); border-radius:16px;
-  padding:14px 22px 8px; margin:16px 0;
+  padding:14px 22px 8px; margin:16px 0; overflow-x:clip;
 }
 .rail{ position:relative; height:66px; }
 .rail-ax{ position:absolute; left:0; right:0; top:42px; height:1px; background:var(--line); }
@@ -233,6 +233,8 @@ main{ margin-left:var(--side); padding:calc(var(--top) + 30px) 34px 96px; }
   font-family:var(--mono); font-size:10px; opacity:0; pointer-events:none; transition:opacity .12s;
 }
 .rail-t:hover .tip,.rail-t:focus-visible .tip{ opacity:1; }
+.rail-t.edge-l .tip{ left:0; transform:none; }
+.rail-t.edge-r .tip{ left:auto; right:0; transform:none; }
 
 /* ---------- 篩選 ---------- */
 .filters{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:16px 0 18px; }
@@ -1639,8 +1641,9 @@ function paintRail(t){
   for(let y=Y0;y<=Y1;y+=10) h+=`<div class="rail-dec" style="left:${pos(y)}%"><span>${y}</span></div>`;
   const seen={};
   items.forEach(p=>{const n=(seen[p.year]=(seen[p.year]||0)+1)-1;
-    h+=`<button class="rail-t" data-id="${esc(p.id)}" data-done="${done[p.id]?1:0}"
-        style="left:${Math.min(99.6,pos(p.year)+n*0.55)}%" aria-label="${esc(p.year+" "+p.title)}">
+    const L=Math.min(99.6,pos(p.year)+n*0.55), ec=L<10?" edge-l":L>88?" edge-r":"";
+    h+=`<button class="rail-t${ec}" data-id="${esc(p.id)}" data-done="${done[p.id]?1:0}"
+        style="left:${L}%" aria-label="${esc(p.year+" "+p.title)}">
         <span class="tip">${p.year} · ${esc(p.authors.split(";")[0])}</span></button>`;});
   const el=document.getElementById("rail"); el.innerHTML=h;
   el.querySelectorAll(".rail-t").forEach(b=>b.onclick=()=>
