@@ -97,6 +97,7 @@ node --check /tmp/x.js
   doi: "10.1017/jfm.2020.xxx",  // 純 DOI，無網址前綴；沒有填 null
   url: null,               // 選填。確定可取得全文的網址才填，卡片會顯示「全文」直達連結
   question: "可證偽的追問句",
+  gist: null,              // 一句話結論。只能濃縮 contribution，contribution 為 null 時它也是 null
   contribution: null,      // 未讀原文一律 null
   summary: null,           // 選填。摺疊式重點摘要，證據標準與 contribution 相同；
                            // 第一行必須寫明出處（自原文整理／使用者提供）
@@ -106,6 +107,21 @@ node --check /tmp/x.js
   note: null               // 給使用者的備註
 },
 ```
+
+### `gist`：核心貢獻的一句話結論（2026-08 新增）
+
+卡片與單篇頁的「核心貢獻」最上方會先顯示一句話結論，下面才接原本的完整 `contribution`。
+目的是讓使用者三秒看懂這篇做了什麼，**不是**取代 `contribution`。規則：
+
+- **只能濃縮 `contribution` 既有的內容，一個新說法都不准加。** 原文沒寫的、`contribution`
+  沒寫的，`gist` 裡就不能出現。要補新內容請先補 `contribution`
+- **`contribution` 是 `null` 的，`gist` 必須也是 `null`**（目前 B-04 與三本教科書就是）
+- 長度約 40 至 60 字，一句話講完。寫「做了什麼、得到什麼結論」，不要寫主題描述
+- 寫得出具體數字就寫（例如「震波角準到 0.5 度以內」「高出約 10% 至 15%」），
+  比「有顯著改善」有用得多
+- 綜述類（A-15、A-16、A-18、A-23）寫作者的判斷或指認出的分歧，不要寫「回顧了某某領域」
+
+現況：51 篇文獻中 **50 筆已寫**，缺的是 B-04 與三本教科書（都沒有 `contribution`）。
 
 ### `biblioCheck` 與 `contentCheck` 是兩個獨立的維度，不可互相取代
 
