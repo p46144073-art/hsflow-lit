@@ -91,6 +91,11 @@ h1,h2,h3{ font-family:var(--disp); font-weight:700; line-height:1.2; margin:0; l
   text-transform:uppercase; color:var(--dim);
 }
 .r-group i{ width:9px; height:9px; border-radius:3px; flex-shrink:0; }
+.r-sub{
+  padding:11px 10px 5px; font-size:11.5px; font-weight:600; color:var(--dim);
+  display:flex; align-items:baseline; gap:7px;
+}
+.r-sub b{ font-family:var(--mono); font-size:10px; font-weight:600; color:var(--dim-2); letter-spacing:.06em; }
 .r-item{
   display:flex; gap:11px; align-items:flex-start; width:100%; text-align:left;
   padding:8px 10px; border-radius:10px; border:0; background:transparent;
@@ -243,6 +248,19 @@ main{ margin-left:var(--side); padding:calc(var(--top) + 30px) 34px 96px; }
   border:1px solid var(--line); background:var(--white); color:var(--txt);
   font-family:var(--mono); font-size:12px;
 }
+
+/* ---------- 卡片的分組小標題 ---------- */
+.sec-h{
+  display:flex; align-items:baseline; gap:11px; flex-wrap:wrap;
+  margin:26px 0 10px; padding-bottom:9px; border-bottom:1px solid var(--line);
+}
+.cards>.sec-h:first-child{ margin-top:4px; }
+.sec-c{
+  font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.06em;
+  padding:3px 9px; border-radius:7px; background:var(--hue-lite); color:var(--hue);
+}
+.sec-h h3{ font-size:15.5px; font-weight:600; }
+.sec-m{ font-family:var(--mono); font-size:10.5px; color:var(--dim-2); margin-left:auto; letter-spacing:.05em; }
 
 /* ---------- 文獻卡 ---------- */
 .cards{ display:grid; gap:12px; }
@@ -1281,6 +1299,29 @@ const GROUPS=[
 ];
 const groupOf=id=>(GROUPS.find(g=>id>=g[0]&&id<=g[1])||["","",""])[2];
 
+/* 軌道頁的卡片分段。兩種分法都只改變呈現，不動 LIBRARY 的任何一欄，也不改變 id 排序：
+   route  = 依閱讀路線，用 GROUPS 的主題分組（預設，維持編輯者排好的順序）
+   method = 依方法，把同一軌道的卡片改依實驗／數值／理論…重新分段
+   注意 GROUPS 的排列順序必須與 id 順序一致（B6 排在 B5 之前），分段才會照閱讀順序出現。 */
+const METHOD_ORDER=["實驗","數值","理論","綜述","表格","教科書"];
+function sectionsOf(items){
+  if(state.mode==="method")
+    return METHOD_ORDER.map(m=>({code:"",name:m,items:items.filter(p=>p.method===m)}))
+                       .filter(sec=>sec.items.length);
+  const out=[], taken=new Set();
+  GROUPS.forEach(([a,b,label])=>{
+    const it=items.filter(p=>p.id>=a&&p.id<=b);
+    if(!it.length) return;
+    it.forEach(p=>taken.add(p.id));
+    const i=label.indexOf(" ");
+    out.push({code:i>0?label.slice(0,i):"",name:i>0?label.slice(i+1):label,items:it});
+  });
+  /* 新增文獻若還沒歸進 GROUPS，就落到這一組，不會憑空消失。 */
+  const rest=items.filter(p=>!taken.has(p.id));
+  if(rest.length) out.push({code:"",name:"尚未歸組",items:rest});
+  return out;
+}
+
 /* ---------- 研究地圖的邊 ----------
    格式：[上游 id, 下游 id, 依據]。方向定義為「下游引用、修正或驗證上游」。
 
@@ -1376,7 +1417,7 @@ const papersOf=list=>list.filter(p=>!isBook(p));
 const booksOf=list=>list.filter(isBook);
 const seqOf=p=>ORDER[p.track].findIndex(x=>x.id===p.id)+1;
 
-const state={view:"home",paper:null,methods:new Set(),topics:new Set(),conts:new Set(),q:""};
+const state={view:"home",paper:null,mode:"route",methods:new Set(),topics:new Set(),conts:new Set(),q:""};
 
 /* ---------- SVG 簽名圖 ---------- */
 const PLATE=`
@@ -1522,6 +1563,11 @@ function viewTrack(t){
   </section>
   <div class="railbox"><div class="rail" id="rail" aria-label="年代導軌"></div></div>
   <div class="filters">
+    <span class="lab">排列</span>
+    <button class="chip" data-mode="route" aria-pressed="${state.mode==="route"}">依閱讀路線</button>
+    <button class="chip" data-mode="method" aria-pressed="${state.mode==="method"}">依方法</button>
+  </div>
+  <div class="filters">
     <span class="lab">方法</span>${uniq("method").map(v=>chip(v,"m")).join("")}
   </div>
   <div class="filters">
@@ -1576,7 +1622,15 @@ function paintCards(t){
       if(!h.includes(state.q))return false;}
     return true;});
   const el=document.getElementById("cards");
-  el.innerHTML=items.length?items.map(cardHTML).join(""):`<div class="empty">沒有符合的文獻。放寬篩選，或在 LIBRARY 陣列新增一筆。</div>`;
+  el.innerHTML=items.length
+    ?sectionsOf(items).map(sec=>{
+      const ys=sec.items.map(p=>p.year), lo=Math.min(...ys), hi=Math.max(...ys);
+      return `<div class="sec-h">
+        ${sec.code?`<span class="sec-c">${esc(sec.code)}</span>`:""}
+        <h3>${esc(sec.name)}</h3>
+        <span class="sec-m">${sec.items.length} 筆 · ${lo===hi?lo:lo+"–"+hi}</span>
+      </div>`+sec.items.map(cardHTML).join("");}).join("")
+    :`<div class="empty">沒有符合的文獻。放寬篩選，或在 LIBRARY 陣列新增一筆。</div>`;
   el.querySelectorAll(".done").forEach(b=>b.onclick=()=>{
     const id=b.dataset.id; done[id]?delete done[id]:(done[id]=1); save();
     paintCards(t); paintRail(t); paintRoute(); paintXP();});
@@ -1598,12 +1652,25 @@ function paintRail(t){
 
 /* ---------- 側欄 ---------- */
 function paintRoute(){
-  const g=t=>{const T=TRACKS[t];return `
-    <div class="r-group"><i style="background:${AC[t].ac}"></i>軌道 ${t} · ${esc(T.label)}</div>`+
-    ORDER[t].map((p,i)=>`<button class="r-item${state.paper===p.id?" on":""}" data-id="${esc(p.id)}" data-t="${t}" data-done="${done[p.id]?1:0}">
+  /* 側欄一律照閱讀路線分組，不隨軌道頁的「依方法」切換而變——它就是學習路徑本身。
+     序號沿用軌道內的流水號（與卡片左上角的號碼一致），不因分組而重編。 */
+  const g=t=>{
+    const T=TRACKS[t];
+    let h=`<div class="r-group"><i style="background:${AC[t].ac}"></i>軌道 ${t} · ${esc(T.label)}</div>`;
+    let cur="";
+    ORDER[t].forEach((p,i)=>{
+      const lab=groupOf(p.id);
+      if(lab&&lab!==cur){
+        cur=lab;
+        const k=lab.indexOf(" ");
+        h+=`<div class="r-sub">${k>0?`<b>${esc(lab.slice(0,k))}</b>${esc(lab.slice(k+1))}`:esc(lab)}</div>`;
+      }
+      h+=`<button class="r-item${state.paper===p.id?" on":""}" data-id="${esc(p.id)}" data-t="${t}" data-done="${done[p.id]?1:0}">
       <span class="r-num">${done[p.id]?"✓":i+1}</span>
       <span class="r-txt"><span>${esc(p.method)} · ${p.year}</span><b>${esc(p.title)}</b></span>
-    </button>`).join("");};
+    </button>`;
+    });
+    return h;};
   const el=document.getElementById("rlist"); el.innerHTML=g("A")+g("B")+g("C");
   /* 在單篇頁時，側欄改成直接切到另一篇的單篇頁；在軌道頁時維持原本的捲動定位。
      兩種瀏覽方式各自保持一致，不會互相打斷。 */
@@ -1787,6 +1854,12 @@ function route(){
     const t=v.toUpperCase();
     state.methods.clear(); state.topics.clear(); state.conts.clear(); state.q="";
     main.innerHTML=viewTrack(t);
+    main.querySelectorAll(".chip[data-mode]").forEach(b=>b.onclick=()=>{
+      if(state.mode===b.dataset.mode) return;
+      state.mode=b.dataset.mode;
+      main.querySelectorAll(".chip[data-mode]").forEach(c=>
+        c.setAttribute("aria-pressed",String(c.dataset.mode===state.mode)));
+      paintCards(t);});
     main.querySelectorAll(".chip[data-b]").forEach(b=>b.onclick=()=>{
       const bucket=b.dataset.b==="m"?state.methods:b.dataset.b==="t"?state.topics:state.conts, val=b.dataset.v;
       const on=b.getAttribute("aria-pressed")==="true";
